@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SAHED NEXUS</title>
+  <style>
+    :root {
+      --bg: #050b18;
+      --panel: #0c1933;
+      --panel-2: #0f2347;
+      --accent: #0ea5e9;
+      --glow: #38bdf8;
+      --text: #e0f2fe;
+      --muted: #7dd3fc;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #0f2952, var(--bg) 65%);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 11, 24, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    .brand { font-weight: 800; letter-spacing: 1px; color: var(--glow); font-size: 16px; }
+    .tag { font-size: 11px; color: var(--muted); }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+      font-size: 12px;
+    }
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .msg {
+      padding: 12px 14px;
+      border-radius: 14px;
+      max-width: 85%;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      position: relative;
+    }
+    .bot {
+      background: var(--panel);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      align-self: flex-start;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.12);
+    }
+    .user {
+      background: #0369a1;
+      color: #fff;
+      align-self: flex-end;
+    }
+    .msg-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    .mini-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--glow);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(5, 11, 24, 0.92);
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #050b18;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--glow);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">SAHED NEXUS</div>
+      <div class="tag">All-Language AI • Study • Math • Coding</div>
+    </div>
+    <div class="header-actions">
+      <select id="modeSelect" title="Mode">
+        <option value="general">General (সব কাজ)</option>
+        <option value="math">Math & Study (ধাপে ধাপে)</option>
+        <option value="coding">Coding</option>
+        <option value="translate">Translator</option>
+      </select>
+      <select id="langSelect" title="Voice Language">
+        <option value="bn-BD">বাংলা (BD)</option>
+        <option value="en-US">English (US)</option>
+        <option value="hi-IN">हिन्दी (IN)</option>
+        <option value="ar-SA">العربية</option>
+        <option value="es-ES">Español</option>
+        <option value="fr-FR">Français</option>
+        <option value="ja-JP">日本語</option>
+        <option value="zh-CN">中文</option>
+      </select>
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+  </header>
+
+  <main id="chat"></main>
+
+  <form class="controls" id="form">
+    <button type="button" class="secondary" id="micBtn" title="Voice Input">🎤</button>
+    <input id="input" placeholder="যেকোনো ভাষায় প্রশ্ন লেখো বা বলো..." autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+
+  <script src="app.js"></script>
+</body>
+</html>
